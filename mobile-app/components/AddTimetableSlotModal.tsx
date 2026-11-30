@@ -146,7 +146,7 @@ export function AddTimetableSlotModal({
               <View style={styles.row}>
                 <View style={styles.halfCol}>
                   <Text style={[styles.label, isDarkMode && styles.darkText]} textBreakStrategy="simple">
-                    Start Time{' '}
+                    {'Start Time\u00A0\u00A0'}
                   </Text>
                   <TouchableOpacity
                     style={[styles.timePickerBtn, isDarkMode && styles.darkTimePickerBtn]}
@@ -158,14 +158,14 @@ export function AddTimetableSlotModal({
                       style={[styles.timePickerText, isDarkMode && styles.darkText]}
                       textBreakStrategy="simple"
                     >
-                      {startTime}{' '}
+                      {`${startTime}\u00A0\u00A0`}
                     </Text>
                   </TouchableOpacity>
                 </View>
 
                 <View style={styles.halfCol}>
                   <Text style={[styles.label, isDarkMode && styles.darkText]} textBreakStrategy="simple">
-                    End Time{' '}
+                    {'End Time\u00A0\u00A0'}
                   </Text>
                   <TouchableOpacity
                     style={[styles.timePickerBtn, isDarkMode && styles.darkTimePickerBtn]}
@@ -177,7 +177,7 @@ export function AddTimetableSlotModal({
                       style={[styles.timePickerText, isDarkMode && styles.darkText]}
                       textBreakStrategy="simple"
                     >
-                      {endTime}{' '}
+                      {`${endTime}\u00A0\u00A0`}
                     </Text>
                   </TouchableOpacity>
                 </View>

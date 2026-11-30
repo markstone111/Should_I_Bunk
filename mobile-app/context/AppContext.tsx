@@ -22,6 +22,7 @@ import {
 } from '@/types/attendance';
 import { calculateOverallStats, calculateSubjectStats } from '@/utils/attendanceCalculator';
 import { NotificationService } from '@/utils/NotificationService';
+import { WidgetSyncService } from '@/utils/WidgetSyncService';
 
 // --- PALETTE FOR AUTO-ASSIGNING COLORS TO SUBJECTS ---
 const SUBJECT_COLORS = [
@@ -463,6 +464,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
     }
   }, [dataLoaded, state.notificationsEnabled, todayClasses, overallStats]);
+
+  // Sync Android Home Screen Widget snapshot whenever timetable, attendance, or stats change
+  useEffect(() => {
+    if (dataLoaded) {
+      WidgetSyncService.syncWidgetData(todayClasses, overallStats).catch((err) =>
+        console.warn('Widget sync error:', err)
+      );
+    }
+  }, [dataLoaded, todayClasses, overallStats]);
 
   // Actions
   const addSubject = (

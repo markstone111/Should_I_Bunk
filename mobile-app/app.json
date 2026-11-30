@@ -7,13 +7,11 @@
     "icon": "./assets/images/logo-side_end.dev.png",
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": false,
     "ios": {
       "supportsTablet": true
     },
     "android": {
-      "package": "dev.sideend.bunkpredictor",
-      "versionCode": 1
+      "package": "dev.sideend.bunkpredictor"
     },
     "web": {
       "bundler": "metro",
@@ -23,7 +21,34 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "ClassCommander",
+              "label": "Class Commander (4x2)",
+              "description": "Schedule with 1-tap attendance marking and live safe bunk buffer.",
+              "minWidth": "280dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "QuickGlance",
+              "label": "Quick Glance (2x2)",
+              "description": "Minimal widget showing next class and immediate safe bunk buffer.",
+              "minWidth": "140dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "updatePeriodMillis": 1800000
+            }
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

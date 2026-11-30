@@ -203,16 +203,16 @@ export default function SubjectScreen() {
           {subject.code ? (
             <Text
               style={[styles.headerSub, isDarkMode && styles.darkSubText]}
-              textBreakStrategy="simple"
+              numberOfLines={1}
             >
-              {subject.code} • Target {subject.targetPercentage}%{' '}
+              {`${subject.code} • Target: ${subject.targetPercentage}%`}
             </Text>
           ) : (
             <Text
               style={[styles.headerSub, isDarkMode && styles.darkSubText]}
-              textBreakStrategy="simple"
+              numberOfLines={1}
             >
-              Target {subject.targetPercentage}%{' '}
+              {`Target: ${subject.targetPercentage}%`}
             </Text>
           )}
         </View>
@@ -351,7 +351,7 @@ export default function SubjectScreen() {
                 style={[styles.legendText, isDarkMode && styles.darkSubText]}
                 textBreakStrategy="simple"
               >
-                Present{' '}
+                {'Present\u00A0\u00A0'}
               </Text>
             </View>
             <View style={styles.legendItem}>
@@ -360,7 +360,7 @@ export default function SubjectScreen() {
                 style={[styles.legendText, isDarkMode && styles.darkSubText]}
                 textBreakStrategy="simple"
               >
-                Absent{' '}
+                {'Absent\u00A0\u00A0'}
               </Text>
             </View>
             <View style={styles.legendItem}>
@@ -369,7 +369,7 @@ export default function SubjectScreen() {
                 style={[styles.legendText, isDarkMode && styles.darkSubText]}
                 textBreakStrategy="simple"
               >
-                Duty Leave (OD){' '}
+                {'Duty Leave (OD)\u00A0\u00A0'}
               </Text>
             </View>
             <View style={styles.legendItem}>
@@ -378,7 +378,7 @@ export default function SubjectScreen() {
                 style={[styles.legendText, isDarkMode && styles.darkSubText]}
                 textBreakStrategy="simple"
               >
-                Cancelled{' '}
+                {'Cancelled\u00A0\u00A0'}
               </Text>
             </View>
           </View>
@@ -457,12 +457,12 @@ export default function SubjectScreen() {
                         textBreakStrategy="simple"
                       >
                         {record.status === 'present'
-                          ? 'Present'
+                          ? 'Present\u00A0\u00A0'
                           : record.status === 'absent'
-                          ? 'Absent'
+                          ? 'Absent\u00A0\u00A0'
                           : record.status === 'duty_leave'
-                          ? 'Duty (OD)'
-                          : 'Cancelled'}{' '}
+                          ? 'Duty (OD)\u00A0\u00A0'
+                          : 'Cancelled\u00A0\u00A0'}
                       </Text>
                     </TouchableOpacity>
 
@@ -480,7 +480,7 @@ export default function SubjectScreen() {
           ) : (
             <View style={[styles.emptyDateBox, isDarkMode && styles.darkEmptyDateBox]}>
               <Text style={[styles.emptyDateText, isDarkMode && styles.darkSubText]}>
-                No classes recorded for {selectedDate}. Tap "+ Add Slot" to log a period.
+                {`No classes recorded for ${selectedDate}.\nTap "+ Add Slot" to log a period.`}
               </Text>
             </View>
           )}
@@ -1024,7 +1024,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#1E293B',
   },
   emptyDateText: {
+    width: '100%',
     fontSize: 13,
+    lineHeight: 20,
     color: '#64748B',
     textAlign: 'center',
   },

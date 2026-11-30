@@ -29,7 +29,7 @@ export function DropdownPicker({ label, value, options, onValueChange }: Dropdow
         style={[styles.optionText, item === value && styles.selectedOptionText]}
         textBreakStrategy="simple"
       >
-        {item}{' '}
+        {`${item}\u00A0\u00A0`}
       </Text>
     </TouchableOpacity>
   );
@@ -37,7 +37,7 @@ export function DropdownPicker({ label, value, options, onValueChange }: Dropdow
   return (
     <View style={styles.container}>
       <Text style={[styles.label, isDarkMode && styles.darkText]} textBreakStrategy="simple">
-        {label}{' '}
+        {`${label}\u00A0\u00A0`}
       </Text>
       <TouchableOpacity
         style={[styles.picker, isDarkMode && styles.darkPicker]}
@@ -49,7 +49,7 @@ export function DropdownPicker({ label, value, options, onValueChange }: Dropdow
           numberOfLines={1}
           textBreakStrategy="simple"
         >
-          {value}{' '}
+          {`${value}\u00A0\u00A0`}
         </Text>
         <ChevronDown size={20} color={isDarkMode ? '#9CA3AF' : '#6B7280'} />
       </TouchableOpacity>
@@ -66,7 +66,7 @@ export function DropdownPicker({ label, value, options, onValueChange }: Dropdow
               style={[styles.modalTitle, isDarkMode && styles.darkText]}
               textBreakStrategy="simple"
             >
-              {label}{' '}
+              {`${label}\u00A0\u00A0`}
             </Text>
             <FlatList
               data={options}
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#374151',
     marginRight: 8,
-    paddingRight: 4,
+    paddingRight: 12,
   },
   modalOverlay: {
     flex: 1,

@@ -154,14 +154,14 @@ export default function SimulatorScreen() {
               style={[styles.baselineText, isDarkMode && styles.darkSubText]}
               textBreakStrategy="simple"
             >
-              Current: <Text style={{ fontWeight: '700' }}>{stats.percentage}%</Text> ({stats.attendedClasses}/{stats.totalClasses} classes){' '}
+              Current: <Text style={{ fontWeight: '700' }}>{`${stats.percentage}%`}</Text> {`(${stats.attendedClasses}/${stats.totalClasses} classes)\u00A0`}
             </Text>
 
             <Text
               style={[styles.baselineText, isDarkMode && styles.darkSubText]}
               textBreakStrategy="simple"
             >
-              Target: <Text style={{ fontWeight: '700' }}>{target}%</Text>{' '}
+              Target: <Text style={{ fontWeight: '700' }}>{`${target}%\u00A0`}</Text>
             </Text>
           </View>
         </View>
