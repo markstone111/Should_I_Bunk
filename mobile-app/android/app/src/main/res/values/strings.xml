@@ -1,0 +1,6 @@
+<resources>
+  <string name="app_name">Bunk Predictor</string>
+  <string name="expo_system_ui_user_interface_style" translatable="false">automatic</string>
+  <string name="widget_classcommander_description" translatable="false">Schedule with 1-tap attendance marking and live safe bunk buffer.</string>
+  <string name="widget_quickglance_description" translatable="false">Minimal widget showing next class and immediate safe bunk buffer.</string>
+</resources>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Dimensions, Platform, Alert } from 'react-native';
 import { BlurView } from 'expo-blur';
-import { FileText, Settings, MessageCircle, X } from 'lucide-react-native';
+import { FileText, Settings, MessageCircle, X, LayoutGrid } from 'lucide-react-native';
 import { useApp } from '@/context/AppContext';
 import { calculateSubjectStats } from '@/utils/attendanceCalculator';
 import * as FileSystem from 'expo-file-system';
@@ -68,6 +68,73 @@ const handleExportReports = async () => {
   //   onClose();
   // };
 
+  const handleAddWidget = async () => {
+    onClose();
+
+    if (Platform.OS !== 'android') {
+      Alert.alert(
+        'Home Screen Widget',
+        'Home screen widgets are supported on Android devices.'
+      );
+      return;
+    }
+
+    try {
+      const { requestPinWidget } = await import('react-native-android-widget');
+
+      Alert.alert(
+        'Add Widget to Home Screen',
+        'Choose a widget style to add to your home screen:',
+        [
+          {
+            text: 'Class Commander (4x2)',
+            onPress: async () => {
+              try {
+                const pinned = await requestPinWidget({ widgetName: 'ClassCommander' });
+                if (!pinned) {
+                  Alert.alert(
+                    'Manual Widget Setup',
+                    'To add the widget: Long-press an empty space on your phone home screen, select "Widgets", look for "Should I Bunk?", and choose "Class Commander".'
+                  );
+                }
+              } catch {
+                Alert.alert(
+                  'Manual Widget Setup',
+                  'To add the widget: Long-press an empty space on your phone home screen, select "Widgets", look for "Should I Bunk?", and choose "Class Commander".'
+                );
+              }
+            },
+          },
+          {
+            text: 'Quick Glance (2x2)',
+            onPress: async () => {
+              try {
+                const pinned = await requestPinWidget({ widgetName: 'QuickGlance' });
+                if (!pinned) {
+                  Alert.alert(
+                    'Manual Widget Setup',
+                    'To add the widget: Long-press an empty space on your phone home screen, select "Widgets", look for "Should I Bunk?", and choose "Quick Glance".'
+                  );
+                }
+              } catch {
+                Alert.alert(
+                  'Manual Widget Setup',
+                  'To add the widget: Long-press an empty space on your phone home screen, select "Widgets", look for "Should I Bunk?", and choose "Quick Glance".'
+                );
+              }
+            },
+          },
+          { text: 'Cancel', style: 'cancel' },
+        ]
+      );
+    } catch {
+      Alert.alert(
+        'Add Widget to Home Screen',
+        'To add the widget: Long-press an empty space on your phone home screen, select "Widgets", find "Should I Bunk?", and choose Class Commander or Quick Glance.'
+      );
+    }
+  };
+
   return (
     <View style={styles.container}>
       {children}
@@ -84,6 +151,13 @@ const handleExportReports = async () => {
             </View>
             
             <View style={styles.drawerContent}>
+              <TouchableOpacity style={styles.drawerItem} onPress={handleAddWidget}>
+                <LayoutGrid size={20} color={isDarkMode ? '#38BDF8' : '#2563EB'} />
+                <Text style={[styles.drawerItemText, isDarkMode && styles.darkText]}>
+                  Add Home Screen Widget
+                </Text>
+              </TouchableOpacity>
+
               <TouchableOpacity style={styles.drawerItem} onPress={handleExportReports}>
                 <FileText size={20} color={isDarkMode ? '#FFFFFF' : '#374151'} />
                 <Text style={[styles.drawerItemText, isDarkMode && styles.darkText]}>

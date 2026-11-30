@@ -2,12 +2,14 @@
 
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { TimetableSlot } from '@/types/attendance';
+
+const isExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 
 // Configure notification behavior when app is in foreground
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
     shouldPlaySound: true,
     shouldSetBadge: false,
     shouldShowBanner: true,
@@ -21,6 +23,13 @@ export class NotificationService {
    */
   static async requestPermissions(): Promise<boolean> {
     if (Platform.OS === 'web') return false;
+
+    if (isExpoGo && Platform.OS === 'android') {
+      console.info(
+        'Notifications: Running in Expo Go on Android. Background & scheduled notifications require a Development Build or Standalone APK.'
+      );
+      return false;
+    }
 
     try {
       const { status: existingStatus } = await Notifications.getPermissionsAsync();

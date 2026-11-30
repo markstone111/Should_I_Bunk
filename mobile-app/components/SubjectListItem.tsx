@@ -69,14 +69,14 @@ export const SubjectListItem: React.FC<SubjectItemProps> = ({ subject, onPress, 
               numberOfLines={1}
               textBreakStrategy="simple"
             >
-              {subject.name}{' '}
+              {`${subject.name}\u00A0\u00A0`}
             </Text>
             {subject.code ? (
               <Text
                 style={[styles.code, isDarkMode && styles.darkSubText]}
                 textBreakStrategy="simple"
               >
-                {subject.code}{' '}
+                {`${subject.code}\u00A0\u00A0`}
               </Text>
             ) : null}
           </View>
@@ -86,13 +86,13 @@ export const SubjectListItem: React.FC<SubjectItemProps> = ({ subject, onPress, 
               style={[styles.percentageValue, { color: percentageColor }]}
               textBreakStrategy="simple"
             >
-              {stats.percentage}%{' '}
+              {`${stats.percentage}%\u00A0`}
             </Text>
             <Text
               style={[styles.targetLabel, isDarkMode && styles.darkSubText]}
-              textBreakStrategy="simple"
+              numberOfLines={1}
             >
-              Target: {stats.targetPercentage}%{' '}
+              {`Target: ${stats.targetPercentage}%`}
             </Text>
           </View>
         </View>
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   },
   percentageBadge: {
     alignItems: 'flex-end',
-    minWidth: 80,
+    minWidth: 105,
     flexShrink: 0,
     paddingLeft: 6,
   },
@@ -234,9 +234,11 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '800',
     includeFontPadding: false,
+    paddingRight: 4,
   },
   targetLabel: {
-    fontSize: 11,
+    fontSize: 10,
+    fontWeight: '600',
     color: '#94A3B8',
     marginTop: 2,
     includeFontPadding: false,

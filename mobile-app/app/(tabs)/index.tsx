@@ -124,22 +124,22 @@ export default function HomeScreen() {
 
           {/* Buffer Indicator */}
           <View style={styles.todayBufferRow}>
-            <Text style={[styles.attendanceSnapshot, isDarkMode && styles.darkSubText]}>
-              Current: <Text style={{ fontWeight: '700', color: stats.status === 'safe' ? '#10B981' : '#EF4444' }}>{stats.percentage}%</Text> (Target: {stats.targetPercentage}%)
+            <Text style={[styles.attendanceSnapshot, isDarkMode && styles.darkSubText]} numberOfLines={1}>
+              Current: <Text style={{ fontWeight: '700', color: stats.status === 'safe' ? '#10B981' : '#EF4444' }}>{`${stats.percentage}%`}</Text>{` (Target: ${stats.targetPercentage}%)`}
             </Text>
 
             {stats.status === 'safe' ? (
               <View style={styles.bufferPillSafe}>
                 <ShieldCheck size={12} color="#059669" />
-                <Text style={styles.bufferPillTextSafe}>
-                  {stats.safeBunks > 0 ? `${stats.safeBunks} Safe Bunks` : 'On track'}
+                <Text style={styles.bufferPillTextSafe} numberOfLines={1}>
+                  {stats.safeBunks > 0 ? `+${stats.safeBunks} Safe` : 'On track'}
                 </Text>
               </View>
             ) : (
               <View style={styles.bufferPillDanger}>
                 <AlertTriangle size={12} color="#DC2626" />
-                <Text style={styles.bufferPillTextDanger}>
-                  Zero Buffer! Must Attend
+                <Text style={styles.bufferPillTextDanger} numberOfLines={1}>
+                  Must Attend
                 </Text>
               </View>
             )}
@@ -163,12 +163,12 @@ export default function HomeScreen() {
                 >
                   <Text style={styles.markedBadgeText} textBreakStrategy="simple">
                     {todayRecord?.status === 'present'
-                      ? 'Present'
+                      ? 'Present\u00A0\u00A0'
                       : todayRecord?.status === 'absent'
-                      ? 'Bunked'
+                      ? 'Bunked\u00A0\u00A0'
                       : todayRecord?.status === 'duty_leave'
-                      ? 'Duty Leave (OD)'
-                      : 'Cancelled'}{' '}
+                      ? 'Duty Leave (OD)\u00A0\u00A0'
+                      : 'Cancelled\u00A0\u00A0'}
                   </Text>
                 </View>
 
@@ -285,10 +285,10 @@ export default function HomeScreen() {
                       },
                     ]}
                   >
-                    {overallStats.overallPercentage}%
+                    {`${overallStats.overallPercentage}%`}
                   </Text>
-                  <Text style={[styles.statSub, isDarkMode && styles.darkSubText]} textBreakStrategy="simple">
-                    Overall{' '}
+                  <Text style={[styles.statSub, isDarkMode && styles.darkSubText]} numberOfLines={1}>
+                    Overall
                   </Text>
                 </View>
 
@@ -297,13 +297,12 @@ export default function HomeScreen() {
                     <ShieldCheck size={16} color="#3B82F6" />
                     <Text
                       style={[styles.statNumber, { color: '#3B82F6', marginLeft: 4 }]}
-                      textBreakStrategy="simple"
                     >
-                      {overallStats.totalSafeBunksAvailable}{' '}
+                      {overallStats.totalSafeBunksAvailable}
                     </Text>
                   </View>
-                  <Text style={[styles.statSub, isDarkMode && styles.darkSubText]} textBreakStrategy="simple">
-                    Safe Bunks{' '}
+                  <Text style={[styles.statSub, isDarkMode && styles.darkSubText]} numberOfLines={1}>
+                    Safe Bunks
                   </Text>
                 </View>
 
@@ -321,13 +320,12 @@ export default function HomeScreen() {
                           marginLeft: 4,
                         },
                       ]}
-                      textBreakStrategy="simple"
                     >
-                      {overallStats.dangerSubjectsCount}{' '}
+                      {overallStats.dangerSubjectsCount}
                     </Text>
                   </View>
-                  <Text style={[styles.statSub, isDarkMode && styles.darkSubText]} textBreakStrategy="simple">
-                    In Danger{' '}
+                  <Text style={[styles.statSub, isDarkMode && styles.darkSubText]} numberOfLines={1}>
+                    In Danger
                   </Text>
                 </View>
               </View>
@@ -630,10 +628,12 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   statSub: {
-    fontSize: 11,
+    fontSize: 10,
+    fontWeight: '600',
     color: '#64748B',
     marginTop: 2,
     textAlign: 'center',
+    width: '100%',
   },
   viewSwitcher: {
     flexDirection: 'row',
@@ -750,12 +750,15 @@ const styles = StyleSheet.create({
     marginVertical: 10,
   },
   attendanceSnapshot: {
+    flex: 1,
     fontSize: 12,
     color: '#475569',
+    marginRight: 8,
   },
   bufferPillSafe: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexShrink: 0,
     gap: 4,
     backgroundColor: '#ECFDF5',
     paddingHorizontal: 8,
@@ -770,6 +773,7 @@ const styles = StyleSheet.create({
   bufferPillDanger: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexShrink: 0,
     gap: 4,
     backgroundColor: '#FEF2F2',
     paddingHorizontal: 8,
