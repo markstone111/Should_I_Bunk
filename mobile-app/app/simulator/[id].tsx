@@ -12,7 +12,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import {
   ArrowLeft,
-  Sparkles,
   TrendingDown,
   TrendingUp,
   Calendar,
@@ -42,7 +41,21 @@ export default function SimulatorScreen() {
 
   const subject = subjects.find((s) => s.id === id);
 
-  if (!subject) {
+  // Ladders (hooks must be called unconditionally before early return)
+  const bunkLadder = useMemo(
+    () => (subject ? simulateBunkLadder(subject, 8) : []),
+    [subject]
+  );
+  const recoveryLadder = useMemo(
+    () => (subject ? simulateRecoveryLadder(subject, 12) : []),
+    [subject]
+  );
+  const forecast = useMemo(
+    () => (subject ? simulateSemesterForecast(subject, remainingClasses, bunkCount) : null),
+    [subject, remainingClasses, bunkCount]
+  );
+
+  if (!subject || !forecast) {
     return (
       <SafeAreaView style={[styles.container, isDarkMode && styles.darkContainer]}>
         <View style={styles.errorContainer}>
@@ -57,14 +70,6 @@ export default function SimulatorScreen() {
 
   const stats = calculateSubjectStats(subject);
   const target = subject.targetPercentage || 75;
-
-  // Ladders
-  const bunkLadder = useMemo(() => simulateBunkLadder(subject, 8), [subject]);
-  const recoveryLadder = useMemo(() => simulateRecoveryLadder(subject, 12), [subject]);
-  const forecast = useMemo(
-    () => simulateSemesterForecast(subject, remainingClasses, bunkCount),
-    [subject, remainingClasses, bunkCount]
-  );
 
   // Selected projections
   const currentBunkPoint =

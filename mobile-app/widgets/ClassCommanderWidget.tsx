@@ -163,8 +163,8 @@ export function ClassCommanderWidget({ snapshot }: ClassCommanderWidgetProps) {
                   activeClass.safeBunks > 0
                     ? '#064E3B'
                     : activeClass.safeBunks === 0
-                    ? '#78350F'
-                    : '#7F1D1D',
+                      ? '#78350F'
+                      : '#7F1D1D',
                 borderRadius: 4,
                 paddingHorizontal: 5,
                 paddingVertical: 1,
@@ -175,16 +175,16 @@ export function ClassCommanderWidget({ snapshot }: ClassCommanderWidgetProps) {
                   activeClass.safeBunks > 0
                     ? `+${activeClass.safeBunks} SAFE BUNKS `
                     : activeClass.safeBunks === 0
-                    ? '0 BUFFER (BORDERLINE) '
-                    : `NEED ${activeClass.classesToAttend} CLASSES `
+                      ? '0 BUFFER (BORDERLINE) '
+                      : `NEED ${activeClass.classesToAttend} CLASSES `
                 }
                 style={{
                   color:
                     activeClass.safeBunks > 0
                       ? '#34D399'
                       : activeClass.safeBunks === 0
-                      ? '#FBBF24'
-                      : '#F87171',
+                        ? '#FBBF24'
+                        : '#F87171',
                   fontSize: 9,
                   fontWeight: 'bold',
                 }}

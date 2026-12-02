@@ -221,7 +221,7 @@ export default function TimetableScreen() {
               No classes on {selectedDayObj?.name}
             </Text>
             <Text style={[styles.emptySub, isDarkMode && styles.darkSubText]}>
-              Tap the "+ Add Slot" button above to add lectures or labs to this day.
+              {'Tap the "+ Add Slot" button above to add lectures or labs to this day.'}
             </Text>
           </View>
         )}

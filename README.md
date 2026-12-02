@@ -111,33 +111,42 @@ $$\mathbf{C = \left\lceil \frac{(T \cdot N) - A}{1 - T} \right\rceil}$$
 
 ```text
 Should_I_Bunk/
-├── mobile-app/                     # Expo / React Native Client
-│   ├── app/                        # Expo Router Pages
-│   │   ├── (tabs)/                 # Tab Navigation
-│   │   │   ├── index.tsx           # Home & "Today's Schedule" Feed
-│   │   │   ├── timetable.tsx       # Weekly Timetable Manager (Mon-Sun)
-│   │   │   ├── settings.tsx        # Notifications & App Settings
-│   │   │   └── _layout.tsx         # Bottom Tab Bar Layout
-│   │   ├── subject/[id].tsx        # Subject Detail & Multi-Slot Calendar
-│   │   └── _layout.tsx             # Root Layout & Theme Providers
-│   ├── components/                 # Reusable UI Components
-│   │   ├── AddSubjectModal.tsx     # Add Subject with Baseline Calibration
-│   │   ├── EditSubjectModal.tsx    # Subject Metadata Editor
-│   │   ├── AddTimetableSlotModal.tsx # Timetable Entry Creator
-│   │   └── SubjectListItem.tsx     # Subject Card with Buffer Badges
+├── mobile-app/                       # Expo / React Native Client
+│   ├── app/                          # Expo Router Pages
+│   │   ├── (tabs)/                   # Tab Navigation
+│   │   │   ├── index.tsx             # Home & "Today's Schedule" Feed
+│   │   │   ├── timetable.tsx         # Weekly Timetable Manager (Mon-Sun)
+│   │   │   ├── settings.tsx          # Notifications & App Settings
+│   │   │   └── _layout.tsx           # Bottom Tab Bar Layout
+│   │   ├── subject/[id].tsx          # Subject Detail & Multi-Slot Calendar
+│   │   ├── simulator/[id].tsx        # What-If Bunk & Recovery Simulator
+│   │   └── _layout.tsx               # Root Layout & Theme Providers
+│   ├── components/                   # Reusable UI Components
+│   │   ├── AddSubjectModal.tsx       # Add Subject with Baseline Calibration
+│   │   ├── EditSubjectModal.tsx      # Subject Metadata Editor
+│   │   ├── AddTimetableSlotModal.tsx # Timetable Entry Creator (TimePicker)
+│   │   ├── DrawerLayout.tsx          # App Menu, CSV Export & Widget Pinning
+│   │   └── SubjectListItem.tsx       # Subject Card with Buffer Badges
+│   ├── widgets/                      # Native Android Home Screen Widgets
+│   │   ├── ClassCommanderWidget.tsx  # 4x2 Hero Widget with 1-Tap Actions
+│   │   ├── QuickGlanceWidget.tsx     # 2x2 Minimal Next-Class Widget
+│   │   └── widget-task-handler.tsx   # Headless Background Click Handler
 │   ├── context/
-│   │   └── AppContext.tsx          # Centralized State Engine & Storage
+│   │   └── AppContext.tsx            # Centralized State Engine & Storage
 │   ├── types/
-│   │   └── attendance.ts           # Domain Data Models & Types
+│   │   ├── attendance.ts             # Domain Data Models & Types
+│   │   └── widget.ts                 # Widget Snapshot & Action Contracts
 │   └── utils/
-│       ├── attendanceCalculator.ts # Pure Deterministic Math Engine
-│       └── NotificationService.ts  # Local Smart Notification Scheduler
-├── backend/                        # Legacy Python API (Optional cloud model)
-├── docs/                           # Local Architectural Documentation
-├── CONTRIBUTING.md                 # Contribution Guidelines
-├── CODE_OF_CONDUCT.md              # Contributor Covenant
-├── SECURITY.md                     # Security & Privacy Policy
-├── LICENSE                         # MIT License
+│       ├── attendanceCalculator.ts   # Pure Deterministic Math Engine
+│       ├── predictionEngine.ts       # Zero-Failure Risk Decision Matrix
+│       ├── simulationEngine.ts       # What-If & Recovery Ladder Engine
+│       ├── WidgetSyncService.ts      # App <-> Widget Dual-Way Sync
+│       └── NotificationService.ts    # Local Smart Notification Scheduler
+├── backend/                          # Legacy Python API (Flask & Scikit-Learn)
+├── CONTRIBUTING.md                   # Contribution Guidelines
+├── CODE_OF_CONDUCT.md                # Contributor Covenant
+├── SECURITY.md                       # Security & Privacy Policy
+├── LICENSE                           # MIT License
 └── README.md
 ```
 
@@ -147,9 +156,11 @@ Should_I_Bunk/
 
 * [x] **Phase 1: Multi-Slot Engine & CRUD** (Multi-period support, 4 attendance states, pure math buffer/deficit, mid-semester onboarding).
 * [x] **Phase 2: Timetable & Smart Notifications** (Weekly schedule, today's feed, 1-tap quick actions, `expo-notifications`).
-* [ ] **Phase 3: The Zero-Failure ML & 'What-If' Simulator** (Multi-factor contextual risk matrix, interactive What-If slider, semester trajectory charts).
-* [ ] **Phase 4: Native Android Home Screen Widget** (Glance/RemoteViews interactive widget for direct home-screen marking).
-* [ ] **Phase 5: Privacy Telemetry & 1-Tap QR Batch Share** (Zero-permission anonymous metrics, batch timetable sharing via QR code).
+* [x] **Phase 3: The Zero-Failure ML & 'What-If' Simulator** (Multi-factor contextual risk matrix, interactive What-If slider, recovery ladders, semester forecasts).
+* [x] **Phase 4: Native Android Home Screen Widget** (`ClassCommander` 4x2 & `QuickGlance` 2x2 interactive widgets, headless 1-tap marking, in-app launcher pinning).
+* [ ] **Infra: Open-Source CI/CD & Automation** (Unit test suite, lint/typecheck gates, automated Android APK builds, Renovate, AI PR reviewer).
+* [ ] **Phase 5: Privacy Telemetry & 1-Tap QR Batch Share** (Zero-permission anonymous metrics, batch timetable sharing via QR code & deep link).
+* [ ] **Phase 6: Campus Gamification & Store Production** (Streaks & Bunk Budget milestones, community preset templates, Play Store production pipeline).
 
 ---
 

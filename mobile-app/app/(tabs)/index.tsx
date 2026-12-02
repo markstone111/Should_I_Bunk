@@ -349,7 +349,7 @@ export default function HomeScreen() {
                   isDarkMode && mainView !== 'today' && styles.darkSubText,
                 ]}
               >
-                Today's Classes ({todayClasses.length})
+                {`Today's Classes (${todayClasses.length})`}
               </Text>
             </TouchableOpacity>
 

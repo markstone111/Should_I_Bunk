@@ -37,7 +37,7 @@ export default function TermsScreen() {
           {'\n\n'}
           4. We do not store personal academic data on external servers.
           {'\n\n'}
-          5. The app is provided "as is" without warranties of any kind.
+          {'5. The app is provided "as is" without warranties of any kind.'}
         </Text>
 
         <Text style={styles.sectionTitle}>Privacy Policy</Text>
