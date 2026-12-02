@@ -100,3 +100,7 @@ pytest-flask
 # Additional Python packages
 pytest-selenium
 .andromity/
+
+# Test & coverage caches
+coverage/
+.pytest_cache/

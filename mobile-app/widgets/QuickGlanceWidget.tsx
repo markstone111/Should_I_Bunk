@@ -134,16 +134,16 @@ export function QuickGlanceWidget({ snapshot }: QuickGlanceWidgetProps) {
               activeClass.safeBunks > 0
                 ? `+${activeClass.safeBunks} Safe Bunks `
                 : activeClass.safeBunks === 0
-                ? 'Borderline Buffer '
-                : `Need ${activeClass.classesToAttend} classes `
+                  ? 'Borderline Buffer '
+                  : `Need ${activeClass.classesToAttend} classes `
             }
             style={{
               color:
                 activeClass.safeBunks > 0
                   ? '#34D399'
                   : activeClass.safeBunks === 0
-                  ? '#FBBF24'
-                  : '#F87171',
+                    ? '#FBBF24'
+                    : '#F87171',
               fontSize: 10,
               fontWeight: 'bold',
             }}
