@@ -1,6 +1,9 @@
 # Local Agent & Docs (Not pushed to GitHub)
 docs/
 
+# Independent Showcase Website Repo (maintained in separate Git repo)
+website/
+
 # Node
 node_modules/
 .expo/
